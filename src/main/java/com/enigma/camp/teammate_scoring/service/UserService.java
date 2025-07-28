@@ -3,12 +3,16 @@ package com.enigma.camp.teammate_scoring.service;
 import com.enigma.camp.teammate_scoring.dto.request.UserRegisterRequest;
 import com.enigma.camp.teammate_scoring.dto.request.UserUpdateRequest;
 import com.enigma.camp.teammate_scoring.dto.response.UserResponse;
+import com.enigma.camp.teammate_scoring.entity.Admin;
 import com.enigma.camp.teammate_scoring.entity.User;
 import com.enigma.camp.teammate_scoring.exception.BusinessException;
 import com.enigma.camp.teammate_scoring.repository.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -67,6 +71,33 @@ public class UserService {
         userRepository.delete(user);
     }
 
+    public UserResponse getUserById(String userId, Authentication authentication) {
+        // Dapatkan role dan ID dari principal
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(grantedAuthority -> grantedAuthority.getAuthority().equals("ROLE_ADMIN"));
+
+        String currentUserId;
+        Object principal = authentication.getPrincipal();
+
+        if (principal instanceof Admin) {
+            currentUserId = ((Admin) principal).getId();
+        } else if (principal instanceof User) {
+            currentUserId = ((User) principal).getId();
+        } else {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid principal type");
+        }
+
+        // Validasi akses
+        if (!isAdmin && !userId.equals(currentUserId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Cannot access other user's data");
+        }
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+
+        return toUserResponse(user);
+    }
+
     // Get All Users (hanya admin)
     public List<UserResponse> getAllUsers() {
         return userRepository.findAll().stream()
@@ -85,3 +116,4 @@ public class UserService {
         );
     }
 }
+// note: program ini diupdate saat menambahkan fitur get user by id
