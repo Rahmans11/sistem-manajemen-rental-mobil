@@ -1,6 +1,5 @@
 package com.enigma.camp.teammate_scoring.dto.request;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 

@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -111,7 +112,7 @@ public class GlobalExceptionHandler {
                 .body(WebResponse.error("NOT_FOUND", ex.getMessage()));
     }
 
-    @ExceptionHandler(AcceptPendingException.class)
+    @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<WebResponse<String>> handleAccessDenied(AccessDeniedException ex){
         return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body(WebResponse.error("FORBIDDEN", "Access ditolak!"));
@@ -121,5 +122,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<WebResponse<String>> handleAllException(Exception ex){
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(WebResponse.error("INTERNAL_ERROR", "Terjadi kesalahan pada sistem"));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<WebResponse<String>> handleInvalidEnumOrJson(HttpMessageNotReadableException ex) {
+        return ResponseEntity.badRequest()
+                .body(WebResponse.error("BAD_REQUEST", "Format data tidak valid atau enum salah"));
     }
 }

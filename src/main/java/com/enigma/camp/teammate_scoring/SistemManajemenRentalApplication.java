@@ -11,6 +11,8 @@ import java.util.Base64;
 public class SistemManajemenRentalApplication {
 
 	public static void main(String[] args) {
+		SpringApplication.run(SistemManajemenRentalApplication.class, args);
+	}
 
 //		String hashed = new BCryptPasswordEncoder().encode("rahasia");
 //		System.out.println("Generated Password BCrypt form: " + hashed);
@@ -22,10 +24,5 @@ public class SistemManajemenRentalApplication {
 //		System.out.println("Generated JWT Key: " + base64Key);
 //		// for generate secret key by base64 form
 
-		try {
-			SpringApplication.run(SistemManajemenRentalApplication.class, args);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+
 }

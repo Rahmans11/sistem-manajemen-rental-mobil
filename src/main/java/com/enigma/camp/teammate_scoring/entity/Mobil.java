@@ -40,7 +40,7 @@ public class Mobil {
     private String gambarMobil; // URL dari Cloudinary
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "tipe_mobil", nullable = false)
+    @Column(name = "tipe_mobil")
     private TipeMobil tipeMobil;
 
     @Column(name = "harga_sewa", nullable = false)
