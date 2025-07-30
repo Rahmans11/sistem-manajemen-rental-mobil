@@ -61,6 +61,7 @@ public class UserControllerTest {
     private String adminToken;
     private String userToken;
     private String userId;
+    private String getTokenForUser;
 
     @BeforeEach
     void setUp() throws Exception {
@@ -289,6 +290,8 @@ public class UserControllerTest {
                 .andExpect(status().isUnauthorized());
     }
 
+
+
     @Test
     void getAllUsersSuccess() throws Exception {
         // Setup user test
@@ -345,6 +348,142 @@ public class UserControllerTest {
     }
 
     @Test
+    void getUserById_Success_AsOwner() throws Exception {
+        // 1. Setup test user
+        User testUser = User.builder()
+                .username("test_user")
+                .password(passwordEncoder.encode("password123"))
+                .nama("Test User")
+                .nomorTelepon("08123456789")
+                .build();
+        User savedUser = userRepository.saveAndFlush(testUser);
+        String userId = savedUser.getId(); // Dapatkan ID dari user yang baru dibuat
+
+        // 2. Login to get token
+        String loginRequestBody = """
+        {
+            "username": "test_user",
+            "password": "password123"
+        }
+        """;
+
+        MvcResult loginResult = mockMvc.perform(post("/api/auth/user/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(loginRequestBody))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        // 3. Extract token
+        String loginResponse = loginResult.getResponse().getContentAsString();
+        String token = objectMapper.readTree(loginResponse).path("data").path("token").asText();
+
+        // 4. Test endpoint dengan ID yang benar
+        MvcResult result = mockMvc.perform(get("/api/users/" + userId)
+                        .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.id").value(userId)) // Verifikasi ID response
+                .andReturn();
+
+        PrettyPrintJson.printResponse(result, "GET /api/users/" + userId + " (as owner)", 200);
+    }
+
+    @Test
+    void getUserById_Success_AsAdmin() throws Exception {
+        // 1. Setup test user
+        User testUser = User.builder()
+                .username("test_user")
+                .password(passwordEncoder.encode("password123"))
+                .nama("Test User")
+                .nomorTelepon("08123456789")
+                .build();
+        User savedUser = userRepository.saveAndFlush(testUser);
+        String userId = savedUser.getId();
+
+        // 2. Setup admin
+        Admin admin = Admin.builder()
+                .username("test_admin")
+                .password(passwordEncoder.encode("admin123"))
+                .nama("Admin Test")
+                .nomorTelepon("08123456777")
+                .build();
+        adminRepository.saveAndFlush(admin);
+
+        // 3. Login admin to get token
+        String adminLoginBody = """
+    {
+        "username": "test_admin",
+        "password": "admin123"
+    }
+    """;
+
+        MvcResult adminLoginResult = mockMvc.perform(post("/api/auth/admin/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(adminLoginBody))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        // 4. Extract admin token
+        String adminToken = objectMapper.readTree(adminLoginResult.getResponse().getContentAsString())
+                .path("data").path("token").asText();
+
+        // 5. Test endpoint sebagai admin
+        MvcResult result = mockMvc.perform(get("/api/users/" + userId)
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.id").value(userId))
+                .andReturn();
+
+        PrettyPrintJson.printResponse(result, "GET /api/users/" + userId + " (as admin)", 200);
+    }
+
+    @Test
+    void getUserById_Forbidden_AsOtherUser() throws Exception {
+        // 1. Setup user1
+        User user1 = User.builder()
+                .username("user1")
+                .password(passwordEncoder.encode("password1"))
+                .nama("User 1")
+                .nomorTelepon("08111111111")
+                .build();
+        User savedUser1 = userRepository.saveAndFlush(user1);
+
+        // 2. Setup user2
+        User user2 = User.builder()
+                .username("user2")
+                .password(passwordEncoder.encode("password2"))
+                .nama("User 2")
+                .nomorTelepon("08222222222")
+                .build();
+        User savedUser2 = userRepository.saveAndFlush(user2);
+
+        // 3. Login as user1
+        String user1LoginBody = """
+    {
+        "username": "user1",
+        "password": "password1"
+    }
+    """;
+
+        MvcResult user1LoginResult = mockMvc.perform(post("/api/auth/user/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(user1LoginBody))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        // 4. Extract user1 token
+        String user1Token = objectMapper.readTree(user1LoginResult.getResponse().getContentAsString())
+                .path("data").path("token").asText();
+
+        // 5. Try to access user2's data
+        MvcResult result = mockMvc.perform(get("/api/users/" + savedUser2.getId())
+                        .header("Authorization", "Bearer " + user1Token))
+                .andExpect(status().isForbidden())
+                .andReturn();
+
+        PrettyPrintJson.printResponse(result, "GET /api/users/" + savedUser2.getId() + " (as other user)", 403);
+    }
+
+    @Test
     void getAllUsersFailedForRegularUser() throws Exception {
         MvcResult result = mockMvc.perform(get("/api/users")
                         .header("Authorization", "Bearer " + userToken))
@@ -354,3 +493,4 @@ public class UserControllerTest {
         PrettyPrintJson.printResponse(result, "GET /api/users (Forbidden for regular user)", 403);
     }
 }
+// note: program ini diupdate saat menambahkan fitur get user by id

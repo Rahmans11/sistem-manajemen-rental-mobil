@@ -70,6 +70,16 @@ public class UserController {
         return ResponseEntity.ok(WebResponse.success("User deleted successfully"));
     }
 
+    @GetMapping("/{userId}")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    public ResponseEntity<WebResponse<UserResponse>> getUserById(
+            @PathVariable String userId,
+            Authentication authentication) {
+
+        UserResponse response = userService.getUserById(userId, authentication);
+        return ResponseEntity.ok(WebResponse.success(response));
+    }
+
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<WebResponse<List<UserResponse>>> getAllUsers() {
@@ -77,3 +87,4 @@ public class UserController {
         return ResponseEntity.ok(WebResponse.success(responses));
     }
 }
+// note: program ini diupdate saat menambahkan fitur get user by id

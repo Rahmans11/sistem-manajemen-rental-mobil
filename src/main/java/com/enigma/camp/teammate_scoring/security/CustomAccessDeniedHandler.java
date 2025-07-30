@@ -1,5 +1,6 @@
 package com.enigma.camp.teammate_scoring.security;
 
+import com.enigma.camp.teammate_scoring.dto.response.WebResponse;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,21 +16,25 @@ import java.util.Map;
 
 @Component
 public class CustomAccessDeniedHandler implements AccessDeniedHandler {
+    private final ObjectMapper objectMapper;
+
+    public CustomAccessDeniedHandler(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
     @Override
     public void handle(HttpServletRequest request,
                        HttpServletResponse response,
                        AccessDeniedException accessDeniedException) throws IOException {
-
         response.setContentType("application/json");
         response.setStatus(HttpStatus.FORBIDDEN.value());
 
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("status", "error");
-        body.put("errorCode", "FORBIDDEN");
-        body.put("message", "Access denied");
-        body.put("timestamp", LocalDateTime.now().toString());
+        WebResponse<String> errorResponse = WebResponse.error(
+                "FORBIDDEN",
+                "Access denied"
+        );
 
-        new ObjectMapper().writeValue(response.getOutputStream(), body);
+        objectMapper.writeValue(response.getWriter(), errorResponse);
     }
 }
+// note: program ini diupdate saat menambahkan fitur get user by id

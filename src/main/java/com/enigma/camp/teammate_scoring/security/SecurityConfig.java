@@ -52,6 +52,7 @@ public class SecurityConfig {
                     // User endpoints
                             .requestMatchers(HttpMethod.PUT, "/api/users/**").hasRole("USER")
                             .requestMatchers(HttpMethod.DELETE, "/api/users/**").hasRole("USER")
+                            .requestMatchers(HttpMethod.GET, "/api/users/**").hasAnyRole("USER", "ADMIN") // GET user by id
 
                     // Admin endpoints
                             .requestMatchers("/api/admin/**").hasRole("ADMIN")
@@ -96,3 +97,4 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 }
+// note: program ini diupdate saat menambahkan fitur get user by id
