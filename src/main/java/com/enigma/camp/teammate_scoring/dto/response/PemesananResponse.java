@@ -8,6 +8,7 @@ public record PemesananResponse(
         String id,
         String userId,
         String mobilId,
+        String sim,
         int durasiHari,
         long biayaSewa,
         StatusPemesanan status,

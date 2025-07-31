@@ -59,6 +59,19 @@ public class SecurityConfig {
                             .requestMatchers(HttpMethod.PUT, "/api/mobil/**").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.DELETE, "/api/mobil/**").hasRole("ADMIN")
 
+                    // Pemesanan endpoints
+                        .requestMatchers(HttpMethod.POST, "/api/pemesanan_rental").hasRole("USER")
+                        .requestMatchers(HttpMethod.GET, "/api/pemesanan_rental/user/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.GET, "/api/pemesanan_rental/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/pemesanan_rental/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/pemesanan_rental/**").hasRole("ADMIN")
+
+                    // Pembayaran endpoints
+                        .requestMatchers(HttpMethod.GET, "/api/pembayaran", "/api/pembayaran/**").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers(HttpMethod.POST, "/api/pembayaran").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PUT, "/api/pembayaran/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/api/pembayaran/**").hasRole("ADMIN")
+
                             .anyRequest().authenticated()
                 )
                 .exceptionHandling(exception -> exception

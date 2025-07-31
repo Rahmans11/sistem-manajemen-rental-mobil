@@ -37,6 +37,8 @@ public class Pemesanan {
     @JoinColumn(name = "mobil_id", nullable = false)
     private Mobil mobil;
 
+    private String sim;
+
     @Column(name = "durasi_hari", nullable = false)
     private int durasiHari;
 
