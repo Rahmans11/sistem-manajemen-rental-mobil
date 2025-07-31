@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 
 @Data
 @ConfigurationProperties(prefix = "cloudinary") //ambil dari app.properties
-public class CloudinaryPropertiesMobil {
+public class CloudinaryProperties {
 
     private String cloudName;
 

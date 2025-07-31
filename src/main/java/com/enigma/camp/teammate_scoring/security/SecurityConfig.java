@@ -47,12 +47,13 @@ public class SecurityConfig {
                     // User endpoints
                             .requestMatchers(HttpMethod.PUT, "/api/users/**").hasRole("USER")
                             .requestMatchers(HttpMethod.DELETE, "/api/users/**").hasRole("USER")
+                            .requestMatchers(HttpMethod.GET, "/api/users/**").hasAnyRole("USER", "ADMIN")
 
                     // Admin endpoints
                             .requestMatchers("/api/admin/**").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.GET, "/api/users").hasRole("ADMIN")
 
-                    // Mobil enpoints
+                    // Mobil endpoints
                             .requestMatchers(HttpMethod.GET, "/api/mobil", "/api/mobil/**").hasAnyRole("ADMIN", "USER")
                             .requestMatchers(HttpMethod.POST, "/api/mobil").hasRole("ADMIN")
                             .requestMatchers(HttpMethod.PUT, "/api/mobil/**").hasRole("ADMIN")
