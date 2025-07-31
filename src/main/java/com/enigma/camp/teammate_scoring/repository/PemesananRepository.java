@@ -12,7 +12,7 @@ import java.util.Optional;
 @Repository
 public interface PemesananRepository extends JpaRepository<Pemesanan, String> {
 
-    Page<Pemesanan> findByStatus(StatusPemesanan id, Pageable pageable);
+    Page<Pemesanan> findByStatus(StatusPemesanan status, Pageable pageable);
 
     Optional<Pemesanan> findByUserId(String userId);
 }

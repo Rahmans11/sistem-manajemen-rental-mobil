@@ -9,10 +9,6 @@ public record PembayaranRequest(
         @NotBlank String adminId,
         @NotBlank String pemesananId,
         @NotNull MetodePembayaran metodePembayaran,
-        @Min(0) Long nominalPembayaran,
-        @NotNull
-        @FutureOrPresent LocalDate tanggalRental,
-        @NotNull
-        @Future LocalDate tanggalKembali
+        @NotNull @FutureOrPresent LocalDate tanggalRental
 ) {
 }

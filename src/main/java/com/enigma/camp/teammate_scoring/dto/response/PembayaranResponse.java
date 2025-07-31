@@ -9,7 +9,6 @@ public record PembayaranResponse(
         String id,
         String adminId,
         String pemesananId,
-        String simUrl,
         MetodePembayaran metodePembayaran,
         long nominalPembayaran,
         LocalDate tanggalRental,
