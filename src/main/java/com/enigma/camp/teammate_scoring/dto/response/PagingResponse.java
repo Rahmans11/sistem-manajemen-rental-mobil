@@ -23,7 +23,7 @@ public class PagingResponse<T> {
     @Builder
     public static class Paging{
         private int currentPage;
-        private int totalPage;
+        private int totalPages;
         private int size;
     }
 
