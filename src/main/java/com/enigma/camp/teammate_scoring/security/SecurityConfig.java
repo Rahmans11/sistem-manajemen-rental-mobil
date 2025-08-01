@@ -61,7 +61,7 @@ public class SecurityConfig {
 
                     // Pemesanan endpoints
                         .requestMatchers(HttpMethod.POST, "/api/pemesanan_rental").hasRole("USER")
-                        .requestMatchers(HttpMethod.GET, "/api/pemesanan_rental/user/**").hasRole("USER")
+                        .requestMatchers(HttpMethod.GET, "/api/pemesanan_rental/users/**").hasRole("USER")
                         .requestMatchers(HttpMethod.GET, "/api/pemesanan_rental/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/pemesanan_rental/**").hasRole("USER")
                         .requestMatchers(HttpMethod.DELETE, "/api/pemesanan_rental/**").hasRole("ADMIN")
@@ -72,6 +72,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/pembayaran/**").hasAnyRole("ADMIN", "USER")
                         .requestMatchers(HttpMethod.PATCH, "/api/pembayaran/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/pembayaran/**").hasRole("ADMIN")
+
+                    // Riwayat endpoints
+                        .requestMatchers(HttpMethod.GET, "/api/laporan-rental").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.GET, "/api/laporan-rental/users/**").hasRole("USER")
 
                             .anyRequest().authenticated()
                 )

@@ -15,4 +15,6 @@ public interface PemesananRepository extends JpaRepository<Pemesanan, String> {
     Page<Pemesanan> findByStatus(StatusPemesanan status, Pageable pageable);
 
     Optional<Pemesanan> findByUserId(String userId);
+
+    Page<Pemesanan> findByUserId(String userId, Pageable pageable);
 }
