@@ -52,6 +52,12 @@ public class PembayaranService {
                     HttpStatus.CONFLICT, "Pemesanan sudah memiliki pembayaran");
         }
 
+        // Validasi status pemesanan harus SELESAI
+        if (pemesanan.getStatus() != StatusPemesanan.selesai) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT, "Pemesanan belum selesai, pembayaran tidak dapat diproses.");
+        }
+
         // Validasi tanggalRental tidak null
         LocalDate tglRental = request.tanggalRental();
 

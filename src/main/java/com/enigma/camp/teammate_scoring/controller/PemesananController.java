@@ -57,7 +57,7 @@ public class PemesananController {
     }
 
     // Get Pemesanan by UserId (User Only)
-    @GetMapping("/user/{userId}")
+    @GetMapping("/users/{userId}")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<WebResponse<PemesananResponse>> getByUserId(@PathVariable String userId) {
         return ResponseEntity.ok(WebResponse.success(pemesananService.getByUserId(userId)));
