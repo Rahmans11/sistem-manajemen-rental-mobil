@@ -8,9 +8,8 @@ import java.time.LocalDate;
 public record PembayaranRequest(
         @NotBlank String adminId,
         @NotBlank String pemesananId,
-        @NotBlank String simUrl, // URL hasil upload dari Cloudinary
         @NotNull MetodePembayaran metodePembayaran,
-        @Min(0) long nominalPembayaran,
+        @Min(0) Long nominalPembayaran,
         @NotNull
         @FutureOrPresent LocalDate tanggalRental,
         @NotNull

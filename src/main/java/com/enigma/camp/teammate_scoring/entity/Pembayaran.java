@@ -38,9 +38,6 @@ public class Pembayaran {
     @JoinColumn(name = "pemesanan_id", nullable = false, unique = true)
     private Pemesanan pemesanan; // 1 pemesanan hanya boleh punya 1 pembayaran
 
-    @Column(name = "sim_url", nullable = false)
-    private String simUrl; // URL SIM dari Cloudinary
-
     @Enumerated(EnumType.STRING)
     @Column(name = "metode_pembayaran", nullable = false)
     private MetodePembayaran metodePembayaran;
