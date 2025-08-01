@@ -54,6 +54,7 @@ public class UserControllerTest {
     private String adminToken;
     private String userToken;
     private String userId;
+    private String getTokenForUser;
 
     @BeforeEach
     void setUp() throws Exception {
@@ -282,6 +283,8 @@ public class UserControllerTest {
                 .andExpect(status().isUnauthorized());
     }
 
+
+
     @Test
     void getAllUsersSuccess() throws Exception {
         // Setup user test
@@ -485,3 +488,4 @@ public class UserControllerTest {
         PrettyPrintJson.printResponse(result, "GET /api/users (Forbidden for regular user)", 403);
     }
 }
+// note: program ini diupdate saat menambahkan fitur get user by id

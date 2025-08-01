@@ -11,3 +11,4 @@ public interface UserRepository extends JpaRepository<User, String> {
     boolean existsByUsername(String username);
     boolean existsByNomorTelepon(String nomorTelepon);
 }
+// note: program ini diupdate saat menambahkan fitur get user by id

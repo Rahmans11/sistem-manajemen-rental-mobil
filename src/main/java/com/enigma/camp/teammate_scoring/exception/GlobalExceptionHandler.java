@@ -86,3 +86,4 @@ public class GlobalExceptionHandler {
                 .body(WebResponse.error("BAD_REQUEST", "Format data tidak valid atau enum salah"));
     }
 }
+// note: program ini diupdate saat menambahkan fitur get user by id
